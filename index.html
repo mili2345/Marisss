@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mariss 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6e0, #e0c3fc, #c3f0ff);
+    overflow:hidden;
+}
+
+/* estrellas */
+.estrellas{position:fixed;width:100%;height:100%;}
+.estrella{
+    position:absolute;
+    width:2px;height:2px;
+    background:white;
+    animation:brillar 2s infinite alternate;
+}
+@keyframes brillar{from{opacity:.2}to{opacity:1}}
+
+/* secciones */
+.seccion{
+    width:100%;height:100vh;
+    display:flex;justify-content:center;align-items:center;
+    flex-direction:column;text-align:center;
+}
+.oculto{display:none;}
+
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:50px;color:#ff6fa5;
+}
+
+button{
+    padding:12px 25px;
+    border:none;border-radius:25px;
+    background:#ff9ecb;color:white;
+    cursor:pointer;
+}
+button:hover{
+    transform:scale(1.1);
+}
+
+/* typing */
+.typing{
+    border-right:2px solid #ff6fa5;
+    white-space:nowrap;
+    overflow:hidden;
+    animation:typing 6s steps(60), blink .8s infinite;
+}
+@keyframes typing{from{width:0}to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+
+/* sobre */
+.envoltura{width:380px;height:260px;position:relative;cursor:pointer;perspective:1000px;}
+.sobre{width:100%;height:100%;background:#ffb6d9;border-radius:12px;}
+.sobre::before{
+    content:"";position:absolute;width:100%;height:100%;
+    background:#ff8fc1;
+    clip-path: polygon(0 0, 50% 50%, 100% 0);
+    transform-origin:top;transition:.6s;
+}
+
+/* carta */
+.carta{
+    position:absolute;width:95%;height:95%;
+    top:2.5%;left:2.5%;
+    transform:translateY(80%);
+    transition:.6s;
+}
+.hoja{
+    width:100%;height:100%;
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    transform:rotateX(90deg);
+    transform-origin:top;
+    transition:.6s;
+    overflow:auto;
+}
+.envoltura.abierto .sobre::before{transform:rotateX(180deg);}
+.envoltura.abierto .carta{transform:translateY(-20%);}
+.envoltura.abierto .hoja{transform:rotateX(0);}
+
+/* galeria */
+.galeria{display:flex;gap:10px;}
+.galeria img{
+    width:110px;
+    height:110px;
+    border-radius:12px;
+    cursor:pointer;
+    transition: all 0.3s ease;
+    object-fit: cover;
+}
+
+/* 🔥 HOVER */
+.galeria img:hover{
+    transform: scale(1.15) rotate(2deg);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* modal */
+.modal{
+    display:none;position:fixed;
+    width:100%;height:100%;
+    background:rgba(0,0,0,.8);
+    justify-content:center;align-items:center;
+}
+.modal.active{display:flex;}
+.modal img{max-width:80%;border-radius:15px;}
+
+/* corazones */
+.heart{
+    position:absolute;
+    width:15px;height:15px;
+    transform:rotate(45deg);
+    animation:flotar 6s infinite;
+}
+@keyframes flotar{
+    0%{transform:translateY(0) rotate(45deg);}
+    100%{transform:translateY(-600px) rotate(45deg);opacity:0;}
+}
+.estrellas{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none; /* 🔥 ESTO ARREGLA TODO */
+}
+
+/* final */
+.final-texto{
+    font-size:60px;
+    color:#ff4fa3;
+    animation:latido 1s infinite alternate;
+}
+@keyframes latido{from{transform:scale(1)}to{transform:scale(1.1)}}
+/* 📱 RESPONSIVE */
+@media (max-width: 768px){
+
+    h1{
+        font-size: 32px;
+    }
+
+    p{
+        font-size: 14px;
+        padding: 0 10px;
+    }
+
+    button{
+        padding:10px 18px;
+        font-size:14px;
+    }
+
+    /* 💌 SOBRE */
+    .envoltura{
+        width:90%;
+        height:220px;
+    }
+
+    /* 📄 CARTA */
+    .hoja{
+        padding:15px;
+        font-size:14px;
+    }
+
+    /* 🖼 GALERÍA */
+    .galeria{
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .galeria img{
+        width:90px;
+        height:90px;
+    }
+
+    /* 💖 TEXTO FINAL */
+    .final-texto{
+        font-size:35px;
+        padding: 0 10px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div id="modal" class="modal" onclick="cerrarModal()">
+    <img id="imgGrande">
+</div>
+
+<div class="estrellas" id="estrellas"></div>
+
+<!-- inicio -->
+<div id="inicio" class="seccion">
+    <h1>Hola mi amor 💕</h1>
+    <p class="typing">Tengo algo especial para ti...</p>
+    <button id="btnAbrir">Abrir 💌</button>
+</div>
+
+<!-- tiempo -->
+<div id="tiempo" class="seccion oculto">
+    <h1>Nuestro tiempo juntos ⏳</h1>
+    <div id="contador"></div>
+</div>
+
+<!-- carta -->
+<div id="carta" class="seccion oculto">
+<div class="envoltura" onclick="abrirCarta(this)">
+<div class="sobre"></div>
+
+<div class="carta">
+<div class="hoja">
+<h1>Mi Amor 💖</h1>
+<p>💕 Muchas gracias por llegar a mi vida. Si tú supieras lo feliz que me haces, entenderías el porqué me porto así contigo. En realidad, tengo esa paz que necesito cuando estoy a tu lado, y me das un lugar seguro en el que puedo ser yo sin ser juzgado.
+
+Las palabras no son suficientes para describir el amor que siento por ti. Has sido mi primera vez en muchas cosas, y eso te lo voy a agradecer siempre. De verdad, gracias por demostrarme tu interés, incluso cuando he tenido actitudes negativas o hemos tenido discusiones sin sentido. Aun así, siempre hablamos, solucionamos todo y seguimos adelante.
+
+Gracias por dejarme conocerte cada día más. Estos 4 meses han sido perfectos desde que estás en mi vida, porque mis días son felices simplemente por ti.
+
+TE AMO 🩷
+
+ATT: Tu Carlitos 💕🥺💙</p>
+
+<div class="galeria">
+<img src="J.jpeg" onclick="abrirModal(this.src)">
+<img src="jj.jpeg" onclick="abrirModal(this.src)">
+<img src="m.jpeg" onclick="abrirModal(this.src)">
+</div>
+</div>
+</div>
+</div>
+
+<button onclick="next2()">Siguiente 💖</button>
+</div>
+
+<!-- final -->
+<div id="final" class="seccion oculto">
+<h1 id="textoFinal" class="final-texto"></h1>
+</div>
+
+<script>
+
+
+document.addEventListener("DOMContentLoaded", function(){
+
+const inicio = document.getElementById("inicio");
+const tiempo = document.getElementById("tiempo");
+const carta = document.getElementById("carta");
+const final = document.getElementById("final");
+const contador = document.getElementById("contador");
+const textoFinal = document.getElementById("textoFinal");
+const modal = document.getElementById("modal");
+const imgGrande = document.getElementById("imgGrande");
+const estrellas = document.getElementById("estrellas");
+
+/* ⭐ BOTÓN (SOLUCIÓN AQUÍ) */
+document.getElementById("btnAbrir").onclick = function(){
+    start();
+};
+
+/* estrellas */
+for(let i=0;i<100;i++){
+let s=document.createElement("div");
+s.classList.add("estrella");
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+estrellas.appendChild(s);
+}
+
+/* variables */
+let fechaInicio=new Date("2026-01-01");
+let yaEscribio=false;
+
+/* escribir */
+function escribirTexto(el,texto,v=50){
+el.innerHTML="";
+let i=0;
+let int=setInterval(()=>{
+el.innerHTML+=texto[i];
+i++;
+if(i>=texto.length) clearInterval(int);
+},v);
+}
+
+/* contador */
+function actualizarContador(){
+let ahora=new Date();
+let diff=ahora-fechaInicio;
+
+let d=Math.floor(diff/(1000*60*60*24));
+let h=Math.floor((diff/(1000*60*60))%24);
+let m=Math.floor((diff/(1000*60))%60);
+
+let txt="Llevamos 💖 "+d+" días "+h+" horas "+m+" min";
+
+if(!yaEscribio){
+escribirTexto(contador,txt,40);
+yaEscribio=true;
+}else{
+contador.innerHTML=txt;
+}
+}
+
+setInterval(actualizarContador,1000);
+
+/* flujo */
+function start(){
+inicio.classList.add("oculto");
+tiempo.classList.remove("oculto");
+
+yaEscribio=false;
+actualizarContador();
+
+setTimeout(()=>{next1();},5000);
+}
+
+function next1(){
+tiempo.classList.add("oculto");
+carta.classList.remove("oculto");
+}
+
+window.next2 = function(){
+carta.classList.add("oculto");
+mostrarFinal();
+}
+
+/* carta */
+window.abrirCarta = function(e){
+e.classList.toggle("abierto");
+}
+
+/* final */
+function mostrarFinal(){
+final.classList.remove("oculto");
+
+escribirTexto(textoFinal,"Eres el amor de mi vida 💖",80);
+
+for(let i=0;i<80;i++){
+setTimeout(()=>{
+let h=document.createElement("div");
+h.classList.add("heart");
+h.style.left=Math.random()*100+"vw";
+h.style.background=`hsl(${Math.random()*360},100%,70%)`;
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},i*100);
+}
+
+setTimeout(()=>{
+final.classList.add("oculto");
+inicio.classList.remove("oculto");
+},7000);
+}
+
+/* modal */
+window.abrirModal = function(src){
+modal.classList.add("active");
+imgGrande.src=src;
+}
+
+window.cerrarModal = function(){
+modal.classList.remove("active");
+}
+
+});
+
+
+</script>
+
+</body>
+</html>
